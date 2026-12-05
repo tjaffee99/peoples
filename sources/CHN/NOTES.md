@@ -71,9 +71,9 @@ Delete it once the pipeline version is lean enough.
   groups, 32,000 people in all) become one person with probability equal to their count (seeded
   random draw), so expected totals are kept. The first build with all rows was killed for memory
   in the overlay/sampling phase (9.7 GB RSS while other jobs were running).
-- **Han sub-groups:** the convert overlays (`convert_asia_han.csv` by ADM2 name,
-  `convert_asia_han_migrants.csv` by province) select cells by geoBoundaries polygons, not by the
-  adapter's units, so they apply unchanged.
+- **Han sub-groups:** the convert overlay (`convert_asia_han.csv` by ADM2 name) selects cells by geoBoundaries
+  polygons, not by the adapter's units, so it applies unchanged. (The province rows that were in
+  `convert_asia_han_migrants.csv` are now `internal_migration_chn.csv`, which does use the units; D-066.)
 
 ## Checks (build 4 Dec 2026, details in docs/reports/city_detail/impl_g.md)
 - Minorities within ±0.5% of the previous build nationally; Han sub-groups -5.3% to +3.9% (the Han
@@ -84,3 +84,7 @@ Delete it once the pipeline version is lean enough.
   Ürümqi 12.1% (13.1; 18.1) with Tianshan district 18.4% and Xinshi 9.8%; Yanji Korean 49.1% (53.5);
   Linxia city Hui 45.4% (45.2; 29.0); Baise Zhuang 69.7% (71.8; 20.2); East Ujimqin Mongol 60.1% (57.8; 35.9).
 - Build 1,525 s, peak 10.7 GB (build tree).
+
+- D-066: interprovincial Han migrants (census 2020 table 7-3) are placed by growth since 2000 through
+  pipeline/overlay.py internal_migration (taxonomy/overlays/internal_migration_chn.csv); the adapter passes
+  each unit's 2000 population as `base_pop`. convert_asia_han_migrants.csv is removed.

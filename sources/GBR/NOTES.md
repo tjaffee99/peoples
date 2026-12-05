@@ -28,3 +28,7 @@ Not done (see europe_notes.md): NI 'White' split by national identity; Nigerian,
 
 Sources: ONS Census 2021 TS021 and TS022 (England and Wales, country level, data/raw/gbr/ts022/census2021-ts022-ctry.csv).
 Confidence: high for the mixed categories, low for the national distributions.
+
+D-058: Indian, Pakistani, Nigerian, Ghanaian and Ethiopian answers stay unspecified through resolve and
+are split by upper-tier local authority in taxonomy/overlays/convert_gbr_diaspora.csv, which also turns
+part of Mestizo Mexicans Indigenous (scripts/make_gbr_diaspora_splits.py).

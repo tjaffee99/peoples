@@ -171,6 +171,16 @@ def model_regions(iso3: str, units, counts: pd.DataFrame, max_km: float = 50.0, 
     label_units = pd.DataFrame({"label": np.arange(1, len(present_ids) + 1, dtype=np.uint32), "unit_id": present_ids,
                                 "name": present_ids, "admin_level": -1,
                                 "source_pop": pd.Series(P, index=kid).reindex(present_ids).to_numpy()})
+    if "base_pop" in u.columns:      # internal_migration (D-066): the unit's base population, shared by grid people
+        unitP = np.bincount(k_unit, weights=P, minlength=len(u) + 1)
+        ratio = np.zeros(len(u) + 1)
+        ratio[u["label"].to_numpy()] = u["base_pop"].fillna(0.0).to_numpy(dtype=float)
+        ratio = np.divide(ratio, unitP, out=np.zeros_like(ratio), where=unitP > 0)
+        k_of = {f"k{uniq[i]}": i for i in range(len(uniq))}
+        ii = np.array([k_of[s] for s in present_ids])
+        label_units["base_pop"] = P[ii] * ratio[k_unit[ii]]
+        label_units["growth_group"] = [lab2uid.get(int(k_unit[i]), "") for i in ii]
+        label_units["urban"] = k_urban[ii]
     meta = {"model": "regions+greg (lean copy of model_regions)", "regions": int(len(u)), "classes": int(len(present_ids)),
             "ipf_error_share": round(fit_err / max(P.sum(), 1), 5), "unmapped_greg": sorted(unmapped),
             "pop_without_region_counts": float(P[lut == 0].sum()),

@@ -321,6 +321,32 @@ def fit(units: pd.DataFrame, seed: dict, P: np.ndarray, t2020: pd.DataFrame, cod
     return X
 
 
+def base_2000(units: pd.DataFrame, seed: dict, P: np.ndarray, pop00: dict) -> np.ndarray:
+    """Each unit's 2000 census population (D-066): its own seed; a split city's district without its own 2000
+    district its city's seed by grid share; a province's 'rest' unit the province's 2000 population less its
+    counted units'. NaN where unknown (internal_migration skips those)."""
+    uid = units.unit_id.to_numpy()
+    upp = units.pp.to_numpy()
+    is_piece = units.unit_id.str.match(r"^\d{6}/").to_numpy()
+    city = np.where(is_piece, units.parent.to_numpy(), "")
+    out = np.full(len(units), np.nan)
+    for i, k in enumerate(uid):
+        if seed.get(k) is not None:
+            out[i] = float(np.sum(seed[k]))
+        elif is_piece[i] and seed.get(city[i]) is not None:
+            sel = city == city[i]
+            have = np.array([seed.get(x) is not None for x in uid[sel]])
+            own = sum(float(np.sum(seed[x])) for x in uid[sel] if seed.get(x) is not None)
+            rest_p = P[sel][~have].sum()
+            out[i] = max(float(np.sum(seed[city[i]])) - own, 0.0) * P[i] / rest_p if rest_p > 0 else np.nan
+    for pp in set(upp):
+        r = [i for i in np.flatnonzero(upp == pp) if uid[i].endswith("/rest")]
+        if r and pp in pop00:
+            counted = np.nansum(out[(upp == pp) & ~np.isin(np.arange(len(uid)), r)])
+            out[r[0]] = max(float(pop00[pp]) - counted, 0.0) or np.nan
+    return out
+
+
 def run():
     from pipeline import cells as C
     from pipeline import regions_lean as RL
@@ -343,9 +369,10 @@ def run():
     counts["year"] = YEAR
     units["admin_level"] = 3
     units["source_pop"] = P
+    units["base_pop"] = base_2000(units, seed, P, pop00)     # D-066: growth since 2000 (internal_migration)
     holder = [lab]
     del lab
-    res = RL.model_regions(ISO3, units[["unit_id", "name", "admin_level", "source_pop", "geometry"]], counts,
+    res = RL.model_regions(ISO3, units[["unit_id", "name", "admin_level", "source_pop", "base_pop", "geometry"]], counts,
                            ulab=holder.pop())
     # Rows under one person (mostly the 1% seed blend spread over 9,000 classes x 58 groups: 72% of
     # rows, 32,000 people) become one person with probability = their count (seeded), so expected

@@ -1,0 +1,18 @@
+{
+ "source": "BEOE registrations for employment abroad 1981-Jan 2025 by province: Punjab 7,039,928, Khyber Pakhtunkhwa 3,465,270, Sindh 1,251,474 of 13,498,204 (Gallup Pakistan, Pakistan Migration Patterns 2025, Fig. 5, from https://beoe.gov.pk/reports-and-statistics; https://gallup.com.pk/wp/wp-content/uploads/2025/03/Pakistan-Migration-Patterns.pdf); 2024: Tribal areas 29,937 of 727,381 (Daily Times, 2025); each province's mother tongue from PBS Census 2023 Table 11 (data/raw/pak/t11)",
+ "note": "D-064: the SAU <- PAK override before it became a placeholder; the convert rows are raked to this mix",
+ "mix": {
+  "sas.punjabi": 0.3648,
+  "iac.pashtun": 0.284,
+  "sas.saraiki": 0.1189,
+  "sas.urdu": 0.0625,
+  "sas.sindhi": 0.059,
+  "sas.pahari_pothwari": 0.0476,
+  "sas.hindko": 0.0318,
+  "iac.baloch": 0.0093,
+  "sas.gujjar": 0.0071,
+  "sas.kohistani": 0.0066,
+  "sas.mewati": 0.0044,
+  "sas.kashmiri": 0.004
+ }
+}

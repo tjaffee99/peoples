@@ -35,6 +35,8 @@ Source: INE Censo anual de población, 1 January 2026, by sección censal and co
   citizens in Spain were born in Argentina or Venezuela.
 - Basque, Catalan, Galician and Gitano are not counted by any source: they stay in `seu.spanish` (rule 8), and the
   overlays (convert_rest*, minorities) add them by region as before.
+- D-062: Morocco, Pakistan, Senegal, Nigeria, Ghana, India, Mali, Guinea, Cameroon, Côte d'Ivoire, Ethiopia and Lebanon
+  are placeholders in the crosswalk (ESP overrides), split by province in taxonomy/overlays/convert_esp_diaspora.csv.
 
 ## Crosswalk
 
