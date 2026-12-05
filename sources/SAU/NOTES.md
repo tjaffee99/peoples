@@ -15,3 +15,7 @@ Kerala, Tamil Nadu, Andhra/Telangana, UP and Bihar; India's whole-country mix is
 Marathi, Bengali ...). A cited `diaspora_overrides.csv` row set (e.g. from MEA e-Migrate clearances
 by state, or the Kerala Migration Survey) would fix this; none was added here. Same for Pakistan
 (Punjab/KP-heavy) and the Philippines.
+
+- D-064: Indians and Pakistanis are placeholders (overrides), split by region in
+  taxonomy/overlays/convert_gulf_diaspora.csv; the cited national mixes are in diaspora_ind_national.json and
+  diaspora_pak_national.json.

@@ -934,9 +934,9 @@ def label_regions(iso3: str, c: pd.DataFrame, lab: np.ndarray, cells) -> dict:
     return dict(zip(j["label"], j["shapeName"]))
 
 
-def _adm2_select(iso3: str, names: frozenset):
-    """ADM2 polygons by name; 'Province/Prefecture' picks the one inside that ADM1 (names repeat)."""
-    reg = _adm(iso3, 2)
+def _adm2_select(iso3: str, names: frozenset, level: int = 2):
+    """ADM2 (or ADM3) polygons by name; 'Province/Prefecture' picks the one inside that ADM1 (names repeat)."""
+    reg = _adm(iso3, level)
     if reg is None:
         return None
     plain = {n for n in names if "/" not in n}
@@ -958,9 +958,9 @@ def _adm2_select(iso3: str, names: frozenset):
 
 
 def _region_cells(iso3: str, cells, names: frozenset, level: int = 1) -> np.ndarray:
-    """Indices of cells whose centre lies in the named ADM1 (or ADM2) regions."""
-    if level == 2:
-        g = _adm2_select(iso3, names)
+    """Indices of cells whose centre lies in the named ADM1 (or ADM2, ADM3) regions."""
+    if level in (2, 3):
+        g = _adm2_select(iso3, names, level)
         if g is None:
             return np.array([], dtype=np.int64)
     else:
@@ -977,11 +977,11 @@ def _region_cells(iso3: str, cells, names: frozenset, level: int = 1) -> np.ndar
 
 def _place_labels(iso3, r, c, lab, cells, regions):
     """Labels for a place row: a region (admin1 name; units are split along its boundary) or a
-    point + radius. The place's cells get units of their own."""
+    point + radius. admin2/admin3 names may be 'ADM1 name/name'. The place's cells get units of their own."""
     pt = (r.get("place_type") or "").strip()
-    if pt in ("admin1", "admin2"):
+    if pt in ("admin1", "admin2", "admin3"):
         names = frozenset(x.strip() for x in (r.get("place_name") or "").split("|"))
-        sel = _region_cells(iso3, cells, names, 2 if pt == "admin2" else 1)
+        sel = _region_cells(iso3, cells, names, {"admin1": 1, "admin2": 2, "admin3": 3}[pt])
         c, lab, newmap = refine(c, lab, cells, sel)
         return c, lab, set(newmap.values()), False
     lon, lat, rad = _f(r.get("lon")), _f(r.get("lat")), _f(r.get("radius_km")) or 10.0
@@ -1365,9 +1365,119 @@ def refugees_2026() -> dict[str, dict[str, float]]:
     return out
 
 
-def apply(iso3: str, c: pd.DataFrame, lab: np.ndarray, cells, info: dict):
+def internal_migration(iso3: str, c: pd.DataFrame, lab: np.ndarray, cells, info: dict, units=None) -> pd.DataFrame:
+    """Migrants since the census (taxonomy/overlays/internal_migration.csv; D-065). The build scales each
+    census unit's mix to the grid, so a city that grew by migration keeps its census-year mix. Here a rescale
+    group (India: the sub-district) that grew faster than its ADM1 region as a whole is taken to hold
+    in-migrants: grid - census x (region's grid/census ratio), at most `cap` of the group, placed in its
+    urban part first (unit_id ending '|U') and then in its rural part. Within each listed ADM2 district the
+    migrants take the row's `to_mix` (where the district's ties lead; SCI), leaning towards the units where
+    each group already lived (chain migration): unit u gets to_mix[g] x (u's share of g / the district's)^alpha,
+    raked so the district's migrants as a whole have exactly to_mix. Runs first, on the census units.
+    Unit totals are unchanged."""
+    rows = [r for r in _rows("internal_migration.csv") if r.get("iso3", "").upper() == iso3]
+    if not rows or units is None or not {"label", "source_pop", "grid_pop"} <= set(units.columns):
+        return c
+    import geopandas as gpd
+    from .build import leaf_table
+    lt = leaf_table()
+    u = pd.DataFrame(units.drop(columns="geometry", errors="ignore"))
+    u = u[u["source_pop"] > 0].copy()
+    u["grp"] = u["rescale_group"] if "rescale_group" in u.columns else u["unit_id"]
+    u["urban"] = u["unit_id"].astype(str).str.endswith("|U")
+    # each unit's ADM1 and ADM2 by its population-weighted centre
+    W, t = cells.shape[1], cells.transform
+    lon = t.c + (cells.idx % W + 0.5) * t.a; lat = t.f + (cells.idx // W + 0.5) * t.e
+    n = int(lab.max()) + 1
+    p = cells.pop.astype(np.float64)
+    sw = np.bincount(lab, weights=p, minlength=n)
+    cx = np.bincount(lab, weights=p * lon, minlength=n) / np.where(sw > 0, sw, 1)
+    cy = np.bincount(lab, weights=p * lat, minlength=n) / np.where(sw > 0, sw, 1)
+    labs = u["label"].to_numpy(dtype=np.int64)
+    labs = labs[labs < n]
+    u = u[u["label"].isin(labs)]
+    pts = gpd.GeoDataFrame({"label": labs}, geometry=gpd.points_from_xy(cx[labs], cy[labs]), crs=4326).to_crs(3857)
+    a1, a2 = _adm(iso3, 1), _adm(iso3, 2)
+    if a1 is None or a2 is None:
+        return c
+    j1 = gpd.sjoin_nearest(pts, a1[["shapeName", "geometry"]].to_crs(3857)).drop_duplicates("label")
+    j2 = gpd.sjoin_nearest(pts, a2[["shapeName", "geometry"]].to_crs(3857)).drop_duplicates("label")
+    u["adm1"] = u["label"].map(dict(zip(j1["label"], j1["shapeName"].astype(str).str.strip())))
+    u["adm2"] = u["label"].map(dict(zip(j2["label"], j2["shapeName"].astype(str).str.strip())))
+    # in-migrants per rescale group, then per unit
+    st = u.groupby("adm1")[["grid_pop", "source_pop"]].sum()
+    st_ratio = (st["grid_pop"] / st["source_pop"]).to_dict()
+    g = u.groupby("grp").agg(grid=("grid_pop", "sum"), src=("source_pop", "sum"), adm1=("adm1", "first"))
+    want = (g["grid"] - g["src"] * g["adm1"].map(st_ratio)).clip(lower=0.0)
+    names, by_key = {}, {}
+    for r in rows:
+        by_key[r["place_name"]] = r
+        for nm in (r.get("place_name") or "").split("|"):
+            names[nm.strip()] = r["place_name"]
+    key2 = u["adm2"].where(u["adm2"].isin(names), u["adm1"] + "/" + u["adm2"])
+    u["row"] = key2.map(names)            # a row naming several districts (Delhi's 11) is raked as one
+    u = u[u["row"].notna()]
+    if not len(u):
+        return c
+    cap = {k: (_f(r.get("cap")) or 0.5) for k, r in by_key.items()}
+    u["cap"] = u["row"].map(cap)
+    v = pd.Series(0.0, index=u.index)
+    for grp, d in u.groupby("grp"):
+        left = float(want.get(grp, 0.0))
+        left = min(left, float((d["grid_pop"] * d["cap"]).sum()))
+        for i in d.sort_values("urban", ascending=False).index:
+            take = min(left, float(u.at[i, "grid_pop"] * u.at[i, "cap"]))
+            v[i] = take
+            left -= take
+    u["v"] = v
+    u = u[u["v"] > 1.0]
+    if not len(u):
+        return c
+    # migrant mix per unit: the row's mix, leaning to where each group lived (raked to the row's mix)
+    tot_l = c.groupby("label")["count"].sum()
+    add_parts, scale = [], pd.Series(1.0, index=tot_l.index)
+    moved_all = 0.0
+    for key, d in u.groupby("row"):
+        r = by_key[key]
+        to = {gg: w for gg, w in _mix(r.get("to_mix") or "").items() if gg in lt.index and lt.at[gg, "leaf"]}
+        if not to:
+            continue
+        alpha = _f(r.get("alpha"))
+        alpha = 1.0 if alpha is None else alpha
+        T = pd.Series(to) / sum(to.values())
+        L = d["label"].to_numpy()
+        vv = pd.Series(d["v"].to_numpy(), index=L)
+        vv = vv.clip(upper=tot_l.reindex(L).fillna(0.0) * 0.95)
+        sub = c[c["label"].isin(L) & c["group_id"].astype(str).isin(T.index)]
+        have = sub.groupby(["label", "group_id"], observed=True)["count"].sum().unstack(fill_value=0.0)
+        have = have.reindex(index=L, columns=T.index, fill_value=0.0)
+        sh_u = have.div(tot_l.reindex(L).replace(0, np.nan), axis=0).fillna(0.0)
+        sh_d = have.sum() / tot_l.reindex(L).sum()
+        lq = sh_u.div(sh_d.replace(0, np.nan), axis=1).fillna(1.0).clip(0.05, 20.0) ** alpha
+        M = lq * T
+        for _ in range(30):
+            M = M.div(M.sum(axis=1).replace(0, np.nan), axis=0).fillna(0.0)
+            got = M.mul(vv, axis=0).sum()
+            M = M * (T * vv.sum() / got.replace(0, np.nan)).fillna(0.0)
+        M = M.div(M.sum(axis=1).replace(0, np.nan), axis=0).fillna(0.0)
+        A = M.mul(vv, axis=0).stack().rename("count").reset_index()
+        A.columns = ["label", "group_id", "count"]
+        add_parts.append(A[A["count"] > 0])
+        scale.loc[L] = 1 - vv / tot_l.reindex(L)
+        moved_all += float(vv.sum())
+    if not add_parts:
+        return c
+    f_ = c["label"].map(scale).fillna(1.0).to_numpy()
+    c = c.assign(count=c["count"].to_numpy(dtype=float) * f_)
+    c = _add_rows(c, pd.concat(add_parts, ignore_index=True), "overlay:internal_migration")
+    info["overlay_internal_migration"] = {"people": round(moved_all), "districts": int(u["row"].nunique())}
+    return c
+
+
+def apply(iso3: str, c: pd.DataFrame, lab: np.ndarray, cells, info: dict, units=None):
     """Run every overlay. Returns (counts, unit labels): some overlays give places their own labels."""
     iso3 = iso3.upper()
+    c = internal_migration(iso3, c, lab, cells, info, units)      # first: it needs the census units' labels
     c = region_split(iso3, c, lab, cells, info)
     c, lab = camps(iso3, c, lab, cells, info)
     c = second_generation(iso3, c, lab, cells, info)

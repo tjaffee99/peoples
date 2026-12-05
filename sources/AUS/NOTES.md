@@ -56,3 +56,7 @@ https://www.abs.gov.au/census/find-census-data/quickstats/2021/9214_AUS,
 https://www.abs.gov.au/census/find-census-data/quickstats/2021/5206_AUS,
 https://www.abs.gov.au/statistics/people/aboriginal-and-torres-strait-islander-peoples/aboriginal-and-torres-strait-islander-people-census/2021,
 https://pmc.ncbi.nlm.nih.gov/articles/PMC9411783/ (TLS mother tongue).
+
+- D-061: Indian, Lebanese, Sri Lankan and Pakistani answers stay placeholders (AUS overrides) and are split by LGA in
+  taxonomy/overlays/convert_aus_diaspora.csv; Indians by languages used at home, raked to the national mix kept in
+  sources/AUS/diaspora_ind_national.json.

@@ -460,7 +460,7 @@ def finish_country(iso3, c, lab, cells, units, info, meta, leaves, t0, fine=None
     c, rinfo2 = resolve(iso3, c, leaves)
     if rinfo2:
         info["resolved"] = rinfo2
-    c, lab = overlay(iso3, c, lab, cells, info)
+    c, lab = overlay(iso3, c, lab, cells, info, units)
     cf, labf = c, lab
     if fine is not None:   # counts_scaled.parquet keeps the units; only the dots use the sub-units
         t1 = time.time()

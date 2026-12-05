@@ -1,0 +1,18 @@
+{
+ "source": "Kerala Migration Survey 2023 (IIMAD/GIFT) Table 3.7: 16.9% of 2,154,275 Kerala emigrants live in SAU (https://iimad.org/wp-content/uploads/2024/06/KMS-2023-Report.pdf); MEA Population of Overseas Indians: 2,748,000 Indian nationals in SAU (https://mea.gov.in/population-of-overseas-indians.htm); non-Kerala remainder by state Emigration Clearances 2021-Nov 2024 (UP 425,851; Bihar 217,335; WB 98,822; Rajasthan 87,388; TN 78,528 via Rajya Sabha reply, https://www.onmanorama.com/news/kerala/2025/03/20/kerala-remittance-increase-post-pandemic-rbi-report.html; Telangana 45,213 for 2020-25 x0.7) x each state's Census 2011 C-16 mother-tongue mix (project IND build; main languages >=3% only, Adivasi languages dropped)",
+ "note": "D-064: the SAU <- IND override before it became a placeholder; the convert rows are raked to this mix",
+ "mix": {
+  "sas.hindi": 0.4183,
+  "dsa.malayali": 0.1325,
+  "sas.bhojpuri": 0.1025,
+  "sas.bengali": 0.0862,
+  "dsa.tamil": 0.0676,
+  "sas.urdu": 0.0455,
+  "sas.rajasthani": 0.0437,
+  "sas.maithili": 0.0325,
+  "dsa.telugu": 0.0308,
+  "sas.magahi": 0.0257,
+  "sas.marwari": 0.0098,
+  "sas.mewari": 0.0049
+ }
+}
