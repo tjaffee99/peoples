@@ -10,6 +10,9 @@ Source: SCB population register, 2025 tables (31 Dec 2025).
 ## Decisions
 - Birthplace only; foreign background (2nd generation) exists at DeSO but has no country split, so it was not
   mixed in. Sámi and Sweden Finns born in Sweden are not counted (rule 8).
+- D-060: Morocco, Cameroon, Côte d'Ivoire, Ghana, Guinea, Nigeria, Senegal, Mali, Ethiopia, India, Lebanon,
+  Pakistan and Sri Lanka are placeholders in the crosswalk (SWE overrides), split by kommun in
+  taxonomy/overlays/convert_swe_diaspora.csv (SCI-weighted origin-region mixes).
 
 ## Crosswalk
 

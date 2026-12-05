@@ -124,3 +124,6 @@ See `docs/reports/city_detail/impl_uploads1.md`.
   to 15% Portuguese, Bengali 41%; São Teotónio 11% Portuguese). A regional total per district would
   spread them; INE 'população estrangeira com estatuto legal de residente' by municipality would be the
   source.
+
+- D-063: India, Pakistan, Morocco, Senegal, Guinea and Nigeria are placeholders in the crosswalk (PT|C|<ISO3>; PRT
+  overrides), split by municipality in taxonomy/overlays/convert_prt_diaspora.csv.

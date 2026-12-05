@@ -1,0 +1,20 @@
+{
+ "source": "ABS Census 2021, Cultural diversity data summary, Table 5 language used at home: Punjabi 239,033; Hindi 197,132; Urdu 111,873; Tamil 95,404; Gujarati 81,334; Malayalam 78,738; Bengali 70,116; Telugu 59,406; Marathi 22,263; Kannada 14,717; Fijian Hindustani 4,769; Konkani 3,646; Sindhi 2,635; Oriya 1,401; Table 4 ancestry Punjabi 118,638, Sikh 60,490, Fijian Indian 17,942 (data/raw/aus/cultural_diversity_data_summary_2021.xlsx)",
+ "note": "D-061: the AUS <- IND override before it became a placeholder; the convert rows are raked to this mix",
+ "mix": {
+  "sas.hindi": 0.2335,
+  "sas.punjabi": 0.1965,
+  "sas.gujarati": 0.1204,
+  "dsa.malayali": 0.1166,
+  "dsa.telugu": 0.0879,
+  "dsa.tamil": 0.0777,
+  "sas.indo_fijian": 0.0521,
+  "sas.marathi": 0.033,
+  "sas.bengali": 0.0259,
+  "sas.urdu": 0.0248,
+  "dsa.kannadiga": 0.0218,
+  "sas.konkani": 0.0054,
+  "sas.sindhi": 0.0023,
+  "sas.odia": 0.0021
+ }
+}

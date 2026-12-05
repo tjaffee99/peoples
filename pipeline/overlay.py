@@ -934,9 +934,9 @@ def label_regions(iso3: str, c: pd.DataFrame, lab: np.ndarray, cells) -> dict:
     return dict(zip(j["label"], j["shapeName"]))
 
 
-def _adm2_select(iso3: str, names: frozenset):
-    """ADM2 polygons by name; 'Province/Prefecture' picks the one inside that ADM1 (names repeat)."""
-    reg = _adm(iso3, 2)
+def _adm2_select(iso3: str, names: frozenset, level: int = 2):
+    """ADM2 (or ADM3) polygons by name; 'Province/Prefecture' picks the one inside that ADM1 (names repeat)."""
+    reg = _adm(iso3, level)
     if reg is None:
         return None
     plain = {n for n in names if "/" not in n}
@@ -958,9 +958,9 @@ def _adm2_select(iso3: str, names: frozenset):
 
 
 def _region_cells(iso3: str, cells, names: frozenset, level: int = 1) -> np.ndarray:
-    """Indices of cells whose centre lies in the named ADM1 (or ADM2) regions."""
-    if level == 2:
-        g = _adm2_select(iso3, names)
+    """Indices of cells whose centre lies in the named ADM1 (or ADM2, ADM3) regions."""
+    if level in (2, 3):
+        g = _adm2_select(iso3, names, level)
         if g is None:
             return np.array([], dtype=np.int64)
     else:
@@ -977,11 +977,11 @@ def _region_cells(iso3: str, cells, names: frozenset, level: int = 1) -> np.ndar
 
 def _place_labels(iso3, r, c, lab, cells, regions):
     """Labels for a place row: a region (admin1 name; units are split along its boundary) or a
-    point + radius. The place's cells get units of their own."""
+    point + radius. admin2/admin3 names may be 'ADM1 name/name'. The place's cells get units of their own."""
     pt = (r.get("place_type") or "").strip()
-    if pt in ("admin1", "admin2"):
+    if pt in ("admin1", "admin2", "admin3"):
         names = frozenset(x.strip() for x in (r.get("place_name") or "").split("|"))
-        sel = _region_cells(iso3, cells, names, 2 if pt == "admin2" else 1)
+        sel = _region_cells(iso3, cells, names, {"admin1": 1, "admin2": 2, "admin3": 3}[pt])
         c, lab, newmap = refine(c, lab, cells, sel)
         return c, lab, set(newmap.values()), False
     lon, lat, rad = _f(r.get("lon")), _f(r.get("lat")), _f(r.get("radius_km")) or 10.0
