@@ -54,3 +54,6 @@ Colombian 2,226, Mexican 1,965; the 15,861 nfd and others in proportion), Africa
 2,760, Somali 2,376, Ethiopian 2,148, Nigerian 1,365 …; nfd 6,402 and rest → `unk.african_unspecified`).
 The split is still national inside each level-1 group (the per-SA2 level-3 table needs the API key).
 Confidence: low (national split), high (counts).
+
+- D-061: Indian stays a placeholder (NZL override) and is split by territorial authority in
+  taxonomy/overlays/convert_nzl_diaspora.csv, raked to the national language mix kept in sources/NZL/diaspora_ind_national.json.
