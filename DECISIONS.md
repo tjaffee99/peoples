@@ -627,3 +627,26 @@ same people together in the legend (e.g. all Tamils); more Russians and other ex
   highlands; the population weighting cannot correct that. The SCI signal separates counties
   clearly for Ethiopia (Hennepin: Oromo and Somali) and Guatemala (Alameda: Mam), only weakly for
   Nigeria and Ghana.
+
+## D-055 Pakistani Americans by origin region and Urdu use (Dec 2026)
+
+- Pakistani answers in the US took Pakistan's own mother-tongue mix everywhere. The USA override now
+  keeps them as sas.pakistani_unspecified and convert rows
+  (taxonomy/overlays/convert_us_pakistani_origins.csv, scripts/make_us_pakistani_origins.py) split
+  them per county, as D-054: Meta SCI ties between the county and Pakistan's divisions, times the
+  division's population and mother tongues (PBS 2023 census Table 11 by district, summed to GADM
+  divisions; Azad Kashmir as Pahari-Pothwari, JUDGEMENT).
+- National calibration from the ACS 2009-2013 county language tables: across 155 counties, Pashto,
+  Sindhi, Panjabi and Urdu speakers are regressed (non-negative least squares) on Afghanistan-,
+  India- and Pakistan-born. Per Pakistan-born there are 0.031 Pashto, 0.009 Sindhi and 0.132 Panjabi
+  speakers. The divisions where Pashtuns or Sindhis are the majority are scaled until each group's
+  share relative to the Punjabi family (Punjabi, Saraiki, Hindko, Pahari-Pothwari) equals its
+  speakers relative to Panjabi speakers (factors 0.86 and 0.26). Ratios rather than shares, because
+  most Pakistani Americans of every origin speak Urdu at home.
+- Local Urdu tilt: a county's Urdu speakers (less 0.002 per India-born, from the same regression)
+  per Pakistan-born, against the national ratio, scale the odds of the Urdu share (clipped 1/3 to 3).
+  The language counts are from 2009-2013 and the births from 2019-2023, so fast-growing counties
+  (Loudoun, Collin) read low.
+- Result: Punjabi 48 %, Pashtun 15 %, Urdu 13 %, Saraiki 10 %, Sindhi 4 %; Houston, Chicago and
+  DuPage lean Urdu (Karachi), Brooklyn Punjabi with Pahari-Pothwari, San Joaquin Pashtun.
+  Confidence low.

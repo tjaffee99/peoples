@@ -145,3 +145,6 @@ Indo-Aryan South Asian 1.9%, Indigenous American 1.8%, Austronesian 1.5%, unknow
 D-054: Nigerian, Ghanaian and Ethiopian answers stay unspecified through resolve and are split by
 county in taxonomy/overlays/convert_us_diaspora_origins.csv; part of mix.ladino_gtm becomes Maya,
 Xinka and Garifuna there too (scripts/make_us_diaspora_origins.py, docs/reports/us_diaspora_origins_2026_12.md).
+
+D-055: Pakistani answers stay sas.pakistani_unspecified through resolve and are split by county in
+taxonomy/overlays/convert_us_pakistani_origins.csv (scripts/make_us_pakistani_origins.py).

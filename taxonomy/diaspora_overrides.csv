@@ -1416,3 +1416,4 @@ ESP,NLD,afd.curacaoan,0.005500,"INE Censo anual de población 1 Jan 2026, table 
 USA,NGA,waf.nigerian_unspecified,1,D-054: kept as waf.nigerian_unspecified and split by county in taxonomy/overlays/convert_us_diaspora_origins.csv,D-054: placeholder; the convert rows give the mix
 USA,GHA,waf.ghanaian_unspecified,1,D-054: kept as waf.ghanaian_unspecified and split by county in taxonomy/overlays/convert_us_diaspora_origins.csv,D-054: placeholder; the convert rows give the mix
 USA,ETH,horn.ethiopian_unspecified,1,D-054: kept as horn.ethiopian_unspecified and split by county in taxonomy/overlays/convert_us_diaspora_origins.csv,D-054: placeholder; the convert rows give the mix
+USA,PAK,sas.pakistani_unspecified,1,D-055: kept as sas.pakistani_unspecified and split by county in taxonomy/overlays/convert_us_pakistani_origins.csv,D-055: placeholder; the convert rows give the mix
