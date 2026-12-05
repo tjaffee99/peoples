@@ -94,6 +94,9 @@ Malaysian/Bruneian → aun.malay, Singaporean → eas.han.unspecified, Bhutanese
 refugees), Guyanese/Surinamese → sas.indo_caribbean, Brazilian → mix.pardo_bra, Belizean →
 mix.mestizo_blz, Mauritanian → mena.haratin, Sikh → sas.punjabi (religion answer).
 
+Part of each county's Mexicans are shown as Indigenous Mexican peoples by where its Mexican-born
+come from (taxonomy/overlays/convert_us_mexican_indigenous.csv, D-053).
+
 Leaves I would want (not added; existing leaves used meanwhile):
 - `mix.cuban_unspecified` "Cuban, unspecified" — Cuban origin (2.2 M) now uses edn.blanco_cub.
 - Tribes over 2,000 people (alone) that fall into ind.other_north_american: Chumash, Yurok, Karuk,
