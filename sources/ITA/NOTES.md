@@ -14,6 +14,8 @@ Source: ISTAT RCS, resident population 1 January 2025 by comune and single citiz
 - Historic minorities not counted (rule 8). A later improvement: South Tyrol's 2011/2024 language-group
   declarations (ASTAT) by Gemeinde would add `nwe.south_tyrolean` and `seu.ladin` with counts.
 - Note: the Tier 4 build had Sardinian/Friulian/Greek/Arbëreshë shares from EPR; this adapter drops them.
+- D-062: Morocco, India, Pakistan, Senegal, Nigeria, Ghana, Sri Lanka, Côte d'Ivoire, Cameroon, Mali, Guinea, Ethiopia and
+  Lebanon are placeholders in the crosswalk (ITA overrides), split by province in taxonomy/overlays/convert_ita_diaspora.csv.
 
 ## Crosswalk
 
