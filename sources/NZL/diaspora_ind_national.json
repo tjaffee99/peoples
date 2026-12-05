@@ -1,0 +1,16 @@
+{
+ "source": "Stats NZ Census 2023 languages spoken, via figure.nz (https://figure.nz/chart/SmQOXQSp0Pv4H0pC): Hindi 77,985; Panjabi 49,656; Fiji Hindi 29,406; Gujarati 24,195; Malayalam 14,604; Tamil 12,474; Urdu 9,549; Telugu 6,714; Marathi 5,523; Bengali 4,086",
+ "note": "D-061: the NZL <- IND override before it became a placeholder; the convert rows are raked to this mix",
+ "mix": {
+  "sas.hindi": 0.3607,
+  "sas.punjabi": 0.2182,
+  "sas.indo_fijian": 0.136,
+  "sas.gujarati": 0.1119,
+  "dsa.malayali": 0.0675,
+  "dsa.tamil": 0.0346,
+  "dsa.telugu": 0.0311,
+  "sas.marathi": 0.0255,
+  "sas.urdu": 0.0088,
+  "sas.bengali": 0.0057
+ }
+}

@@ -604,3 +604,212 @@ same people together in the legend (e.g. all Tamils); more Russians and other ex
   origin mix, spread over provinces by iterative fitting to provincial newcomer totals, and placed
   where the groups already live (70 %) or by urban population (30 %); the same number is taken from
   the other groups of each unit. Generic: any country can get rows.
+
+## D-054 Nigerian, Ghanaian, Ethiopian and Guatemalan Americans by origin region (Dec 2026)
+
+- Nigerian, Ghanaian and Ethiopian answers in the US took one mix everywhere: a 50/50
+  Yoruba/Igbo judgement for Nigeria, and the home country's own mix for Ghana and Ethiopia (which
+  overweights northern Ghanaians and Ethiopian Somalis). The USA overrides now keep each answer as
+  its unspecified leaf, and convert rows (taxonomy/overlays/convert_us_diaspora_origins.csv,
+  scripts/make_us_diaspora_origins.py) split it per county: the county's Facebook ties to each
+  origin region (Meta Social Connectedness Index, GADM-2) times the region's population, times the
+  region's ethnic mix. Counties with at least 500 born in the country (ACS 2019-2023 B05006) get
+  rows; a born-weighted rest-of-country row covers the others.
+- Regional mixes: Afrobarometer Nigeria Rounds 8 and 9 by state (smoothed toward the zone);
+  Ghana 2021 census by region; Ethiopia 2007 census by region. For Nigeria, the North West and
+  North East are scaled down so Hausa come to 2.5 % of Nigerian Americans, the Chadic share of
+  Nigerian languages in the ACS 2009-2013 (the old override's figure).
+- Guatemala works like Mexico (D-053): a share of each county's Ladino Guatemalans becomes the
+  Maya (by linguistic community), Xinka and Garifuna of the municipios its Guatemalan-born are
+  tied to (INE Censo 2018 by municipio), divided by Guatemalan origin (B03001). Guatemalan-born only,
+  so a lower bound: 498 k, 44 % of the Guatemalan-born, 27.5 % of Guatemalan origin.
+- Lebanese ancestry answers (mena.lebanese.unspecified): in each county the Lebanon-born share
+  (B05006 over B04006 Lebanese ancestry, 52 counties) takes the confessions of the cazas it is tied
+  to, weighted by the 2022 voter roll by caza and confession (voters register by family origin).
+  Wayne County, MI: 48 % Lebanon-born, 60 % of them Shia (Dearborn). The rest, mostly descendants
+  of earlier and largely Christian waves, keeps the Lebanon mix. Lebanon-born counts include
+  Lebanese Armenians who answer "Armenian", so Los Angeles's share (0.76) runs high.
+- Not done: Senegalese and Liberian Americans. Afrobarometer by region with the SCI gave every
+  county nearly the home-country mix (ties run mostly through Dakar and Monrovia), so no rows.
+- Confidence low. Facebook use is lower in northern Nigeria, rural Ethiopia and the Guatemalan
+  highlands; the population weighting cannot correct that. The SCI signal separates counties
+  clearly for Ethiopia (Hennepin: Oromo and Somali) and Guatemala (Alameda: Mam), only weakly for
+  Nigeria and Ghana.
+
+## D-055 Pakistani Americans by origin region and Urdu use (Dec 2026)
+
+- Pakistani answers in the US took Pakistan's own mother-tongue mix everywhere. The USA override now
+  keeps them as sas.pakistani_unspecified and convert rows
+  (taxonomy/overlays/convert_us_pakistani_origins.csv, scripts/make_us_pakistani_origins.py) split
+  them per county, as D-054: Meta SCI ties between the county and Pakistan's divisions, times the
+  division's population and mother tongues (PBS 2023 census Table 11 by district, summed to GADM
+  divisions; Azad Kashmir as Pahari-Pothwari, JUDGEMENT).
+- National calibration from the ACS 2009-2013 county language tables: across 155 counties, Pashto,
+  Sindhi, Panjabi and Urdu speakers are regressed (non-negative least squares) on Afghanistan-,
+  India- and Pakistan-born. Per Pakistan-born there are 0.031 Pashto, 0.009 Sindhi and 0.132 Panjabi
+  speakers. The divisions where Pashtuns or Sindhis are the majority are scaled until each group's
+  share relative to the Punjabi family (Punjabi, Saraiki, Hindko, Pahari-Pothwari) equals its
+  speakers relative to Panjabi speakers (factors 0.86 and 0.26). Ratios rather than shares, because
+  most Pakistani Americans of every origin speak Urdu at home.
+- Local Urdu tilt: a county's Urdu speakers (less 0.002 per India-born, from the same regression)
+  per Pakistan-born, against the national ratio, scale the odds of the Urdu share (clipped 1/3 to 3).
+  The language counts are from 2009-2013 and the births from 2019-2023, so fast-growing counties
+  (Loudoun, Collin) read low.
+- Result: Punjabi 48 %, Pashtun 15 %, Urdu 13 %, Saraiki 10 %, Sindhi 4 %; Houston, Chicago and
+  DuPage lean Urdu (Karachi), Brooklyn Punjabi with Pahari-Pothwari, San Joaquin Pashtun.
+  Confidence low.
+
+## D-057 Canada: the US origin and language splits by census subdivision (Dec 2026)
+
+- Canadian "Indian (India)", "Filipino", "Pakistani", "Nigerian", "Ghanaian", "Ethiopian" and
+  "Lebanese" answers took one national mix everywhere (Filipinos a US proxy), and "Mexican" and
+  "Guatemalan" all became Mestizo and Ladino. The CAN overrides now keep the first six as their
+  unspecified leaves, and convert rows (taxonomy/overlays/convert_can_diaspora.csv,
+  scripts/make_can_diaspora_splits.py; docs/reports/can_diaspora_2026_12.md) split them by census
+  subdivision with the 2021 Census Profile by CSD and the SCI between Canada's census divisions and
+  the origin countries, by the D-052 to D-055 methods:
+  - Indian: shares of Indian mother tongues per CSD (single responses), each less the speakers fitted
+    to people born in Pakistan, Sri Lanka and Bangladesh (non-negative least squares across CSDs),
+    smoothed with 300 speakers of Canada's netted mix; Indo-Fijians keep their national share.
+    Nationally Punjabi 72 %, Hindi 13 %, Gujarati 9 % of the netted speakers (the old row: 43 %,
+    13 %, 17 %, from raw mother tongue). Brampton 75 % Punjabi, Toronto 47 % Punjabi, 27 % Hindi,
+    17 % Gujarati, Ottawa with Telugu and Kannada. Speakers of Punjabi who answered
+    "Punjabi" or "Sikh" rather than "Indian" are counted in the language shares too, so Punjabi
+    runs high among the remaining "Indian" answers.
+  - Filipino: Canada's own mother tongues (Tagalog 87 %, Ilocano 6 %, Cebuano 4 %), by CSD.
+  - Nigerian, Ghanaian, Ethiopian, Pakistani, Lebanese, Mexican, Guatemalan: D-053 to D-055 with
+    Canadian weights (immigrants by birthplace, or origin counts where Canada publishes no birthplace:
+    Ghana, Guatemala). Calibration factors fitted to US data are reused (Nigeria's north; Pashtun and
+    Sindhi divisions). Pakistani Urdu tilt from Canada's Urdu mother tongue per Pakistan-born.
+    Guatemala: Indigenous share x 0.63, the born/origin ratio of Guatemalan Americans (JUDGEMENT).
+- Places are CSDs, a new `admin3` place type (geoBoundaries ADM3, names as stored there, accents
+  included as UTF-8 read as Latin-1, cut to 30 characters); CSDs sharing a name in a province are
+  summed into one row (Hamilton, Langley, North Vancouver). 4,940 of 5,161 CSDs match (183 k
+  people unmatched, rest-of-Canada rows).
+- Confidence: medium for the language splits, low for the SCI-based ones. Needs a CAN rebuild.
+
+## D-058 United Kingdom: the same splits by local authority (Dec 2026)
+
+- In England and Wales, "Indian or British Indian" and "Pakistani or British Pakistani" took one
+  national mix everywhere, and "Nigerian", "Ghanaian" and "Ethiopian" took the whole origin
+  country's mix (Hausa and Fulani included). The GBR overrides now keep these five as their
+  unspecified leaves, and convert rows (taxonomy/overlays/convert_gbr_diaspora.csv,
+  scripts/make_gbr_diaspora_splits.py; docs/reports/gbr_diaspora_2026_12.md) split them by
+  upper-tier local authority (admin2, geoBoundaries GBR ADM2; North and West Northamptonshire are
+  one there) with the Census 2021 bulk tables TS024, TS012 and TS022 and the SCI:
+  - Indian: as D-057 with main language. Netted nationally: Gujarati 36 %, Punjabi 34 %, Malayali
+    9 %, Hindi 8 % (Tamil drops from 9 % to 2 % once Sri Lanka-born speakers are taken out).
+    Harrow 88 % and Leicester 75 % Gujarati, Sandwell and Wolverhampton about 90 % Punjabi.
+  - Pakistani: D-055 by SCI, then a tilt by "Pakistani Pahari (with Mirpuri and Potwari)" main
+    language per Pakistan-born person. Ties alone give 19 % Pahari-Pothwari because Pakistan's
+    census counts Pothwari around Jhelum and Rawalpindi as Punjabi, so the Azad Kashmir weight is
+    scaled (x 16.5) until England and Wales is 60 %, Ballard's figure in the row this replaces
+    (JUDGEMENT). Birmingham 94 %, Bradford 88 %, Luton 77 %, east London 24 %.
+  - Nigerian, Ghanaian, Ethiopian: D-054 by SCI (Yoruba 45 %, Igbo 26 %; Asante 24 %; Oromo 27 %,
+    Amhara 26 %, Tigrayan 18 %). The UK's SCI areas merge Greater London and the metropolitan
+    counties, so these vary little between neighbouring authorities.
+  - Mexican: D-053; 7.6 % Indigenous.
+- Scotland and Northern Ireland get the rest-of-UK rows. Filipinos keep the Philippines' own mix
+  (no province workbook in reach; the census has only Tagalog). Bangladeshis keep the GBR <- BGD
+  row (90 % Sylheti, Gardner 1995), not modelled here.
+- Confidence: medium for Indian, low for the rest. Needs a GBR rebuild.
+
+## D-059 France: immigrants' origin regions by département (Dec 2026)
+
+- French immigrants from nine countries took the origin country's national mix (Sri Lankans 75 %
+  Sinhalese, Indians 28 % Hindi). The FRA overrides (and the crosswalk rows they generate) now keep
+  Senegal, Mali, Côte d'Ivoire, Cameroon, Guinea, Pakistan, Lebanon, Sri Lanka and India as their
+  unspecified leaves, and convert rows (taxonomy/overlays/convert_fra_diaspora.csv,
+  scripts/make_fra_diaspora_splits.py) split them by département with SCI-weighted region mixes, as
+  D-054: Afrobarometer ethnic group by region (Senegal R9, the others R10), D-055 for Pakistan, D-054
+  for Lebanon, Sri Lanka's 2024 census by district, India's 2011 C-16 by state. The
+  second-generation overlay, which runs first, adds immigrants' children with the same origin mixes,
+  so the rows split them too.
+- France-wide: Sri Lankans 54 % Sri Lankan Tamil (was 11 %), Indians 19 % Hindi and 17 % Tamil,
+  Pakistanis 56 % Punjabi, Malians 11 % Soninke (was 8 %). Population x SCI weighting understates
+  concentrated chains (Tamil refugees, Soninke from Kayes); there is no cited target to calibrate
+  against, so these are left uncalibrated and probably too low.
+- Not done: Algeria (Tizi Ouzou is tied 7-10 times more strongly to Paris than other wilayas, so
+  Kabyles would gain most, but no wilaya language table was in reach), Mauritania (no placeholder
+  leaf), Congo and DR Congo (no Afrobarometer). Morocco was added by D-060. Confidence low. Needs an
+  FRA rebuild.
+
+## D-060 Belgium and Sweden: immigrants' origin regions; Morocco by province (Dec 2026)
+
+- Same method as D-059, with the origin models moved to scripts/diaspora_origin_models.py (France's
+  rows are unchanged). scripts/make_bel_swe_diaspora_splits.py keeps the origins below as
+  placeholders in the BEL and SWE overrides and crosswalks, and writes
+  taxonomy/overlays/convert_bel_diaspora.csv and convert_swe_diaspora.csv.
+- Belgium (Morocco, Cameroon, Côte d'Ivoire, Ghana, Guinea, Nigeria, Senegal, India, Lebanon,
+  Pakistan), by province: the five Flemish provinces, Brussels, Walloon Brabant, and the other four
+  Walloon provinces as one area (SCI averaged), because birth nationality (National Register,
+  1 Jan 2026) is published for those areas only: Provincies in Cijfers for Flanders, IBSA table
+  1.3.2.4 for Brussels, Walloon Brabant and Wallonia.
+- Sweden (the same ten plus Mali, Ethiopia, Sri Lanka), by kommun: SCB FolkmRegFlandKCKM 2025,
+  population by country of birth.
+- Morocco is new (and added to France): HCP RGPH 2014 local languages by province (Tarifit ->
+  mena.riffian, Tachelhit -> mena.shilha, Tamazight -> mena.central_atlas_amazigh, Hassania ->
+  mena.sahrawi, the rest mena.moroccan_arab), folded into the 54 GADM 3.6 provinces the SCI uses
+  (provinces created since then go to the one they were cut from).
+- Results: Moroccans in Belgium 21 % Riffian (was 3 %; Antwerp 31 %, Brussels 23 %; 39 % after D-061), in France 6 %,
+  in Sweden 5 %. Belgian Indians 12 % Malayali; Swedish Indians 14 % Malayali and 16 % Hindi (was
+  28 %). The Belgian Moroccan figure is probably still too low: Riffians are usually described as the
+  majority of Moroccans in Belgium, but I found no figure to calibrate against.
+- Known distortions: Swedish Ethiopians come out 19 % Somali (was 6 %), probably inflated because
+  Somalia-born Swedes are tied to Ethiopia's Somali Region too. Lebanon-born Swedes include many
+  Palestinians, whom the Lebanese confession mix does not cover. Antwerp's Gujarati diamond trade
+  community does not show up through population-weighted ties.
+- Not done: Turkey, DR Congo, Syria, Iraq, Iran, Afghanistan, Somalia, Eritrea (no regional ethnic
+  data in the repo or reachable without an account). Confidence low. Needs BEL, SWE and FRA rebuilds.
+
+## D-061 Germany, the Netherlands, Australia, New Zealand: immigrants' origin regions (Dec 2026)
+
+- Same method as D-059/D-060 (scripts/make_deu_nld_aus_nzl_diaspora_splits.py writes
+  taxonomy/overlays/convert_{nld,deu,aus,nzl}_diaspora.csv and the placeholder overrides). Areas are the
+  geoBoundaries units the overlay selects; the SCI's GADM units are matched to them by location, and
+  overlapping units (municipal mergers, Auckland's local boards) are merged into one area.
+- Netherlands, by municipality: Morocco, India, Pakistan, Ghana, Nigeria, Ethiopia (CBS 85458NED
+  herkomstland by gemeente, 2025). Morocco keeps the 44.8 % Riffian of the NLD <- MAR override it
+  replaces (Bovenkerk & Fokkema 2016): ties alone give 25 %, so Al Hoceima and Nador get a factor (3.24)
+  that brings the country back to 44.8 %; the rows now vary by city (The Hague and Utrecht 53-54 %,
+  Amsterdam 45 %).
+- Germany, by Land: India, Morocco, Lebanon, Pakistan, Nigeria, Ghana, Ethiopia, Sri Lanka, Cameroon.
+  No open table gives foreigners by nationality and Land, so all 16 get a row. In the DEU crosswalk
+  these citizens sit in "rest of the world" (Eurostat 2022 split); their share of that row (each
+  origin's Eurostat share, its national mix taken out) now goes to the placeholders, so the
+  second-generation overlay, which counts by leaf, adds to the same people instead of on top of them.
+  Results: Sri Lankans 29 % Tamil (North Rhine-Westphalia 46 %), Indians 22 % Malayali.
+- Australia, by LGA: Indian ancestry is not done with ties but with languages used at home (G13 per
+  G08 Indian ancestry, clipped to x1/3..x3), raked so the country keeps the AUS <- IND override's
+  national mix (kept in sources/AUS/diaspora_ind_national.json); Punjabi is 37 % in Brimbank, Gujarati
+  18 % in Blacktown. Lebanese and Sri Lankan ancestry and Pakistan-born use ties (Lebanese 41 % Sunni,
+  26 % Maronite).
+- New Zealand, by territorial authority: Indian ethnicity, ties restricted to the NZL <- IND override's
+  languages with Indo-Fijian at its national share, raked to that mix
+  (sources/NZL/diaspora_ind_national.json). Weights are Asian ethnicity by SA2: Indian ethnicity below
+  the national level needs a Stats NZ API key, so the variation is modest.
+- Belgium (D-060) takes the Dutch factor too: ties alone gave Belgian Moroccans 21 % Riffian, close to
+  the Dutch 25 %, and Belgian and Dutch Moroccan migration came from the same provinces in the same
+  years. With Al Hoceima and Nador x 3.24 Belgium is 39 % Riffian (Antwerp 51 %, Brussels 43 %, southern
+  Wallonia 24 %). This borrows the Dutch target rather than a Belgian one; none was found.
+- Known gaps: Germany's "Lebanese" include Mhallami Kurds and Palestinians, not in the confession mix;
+  Turkey, Syria, Iraq, Afghanistan, Suriname and the Dutch Caribbean have no regional data here.
+  Confidence low (Australian Indians medium). Needs NLD, DEU, AUS and NZL rebuilds.
+
+## D-062 Italy and Spain: immigrants' origin regions by province (Dec 2026)
+
+- Same method as D-059 to D-061 (scripts/make_ita_esp_diaspora_splits.py writes
+  taxonomy/overlays/convert_ita_diaspora.csv and convert_esp_diaspora.csv, and the placeholder overrides
+  and crosswalk rows). Provinces are geoBoundaries units (Italy ADM3, 107; Spain ADM2, 52).
+- Italy: Morocco, India, Pakistan, Senegal, Nigeria, Ghana, Sri Lanka, Côte d'Ivoire, Cameroon, Mali,
+  Guinea, Ethiopia, Lebanon. Weights: ISTAT RCS foreign citizens by province, 1 Jan 2025.
+- Spain: the same less Sri Lanka (not listed by province). Weights: INE Censo anual 1 Jan 2026, table
+  68525, born in.
+- Morocco uses D-061's Dutch factor (Al Hoceima and Nador x 3.24); no Italian or Spanish target was found.
+  Italian Moroccans stay 4 % Riffian even so (Italian ties to the Rif are weak); Spain is 25 %
+  (Girona 44 %, Barcelona 33 %, Murcia 13 %).
+- Other results: Indians in Italy 37 % Punjabi (Latina 57 %, Brescia 51 %; Rome 24 % Malayali), in Spain
+  29 % Punjabi; Pakistanis in Spain 71 % Punjabi; Sri Lankans in Italy 79 % Sinhalese, Palermo 42 % Tamil.
+- Not done: Latin American origins in Spain (their builds' department tables are not in reach here),
+  Romania, Albania, Ukraine, China, Bangladesh, the Philippines, Egypt, Tunisia, Algeria. Confidence low.
+  Needs ITA and ESP rebuilds.

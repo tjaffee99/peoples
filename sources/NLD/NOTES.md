@@ -18,6 +18,8 @@ Source: CBS, population by herkomstland, 1 January 2025 (CC BY 4.0).
   `taxonomy/diaspora_overrides.csv` rows NLD/IDN (mix.indo 0.83, aun.ambonese 0.13, aun.indonesian_unspecified 0.04),
   citing Beets et al. (2002, NIDI) and Smeets & Steijlen (2006). Shares are approximate (low confidence).
 - Frisians not counted (rule 8).
+- D-061: Morocco, India, Pakistan, Ghana, Nigeria and Ethiopia are placeholders in the crosswalk (NLD overrides), split by
+  municipality in taxonomy/overlays/convert_nld_diaspora.csv; Morocco stays 44.8 % Riffian nationally (Bovenkerk & Fokkema 2016).
 
 ## Crosswalk
 

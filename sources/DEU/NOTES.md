@@ -33,6 +33,8 @@ Source: Zensus 2022 (reference date 15 May 2022), Destatis Gitterdaten, dl-de/by
   cannot give up that many (a first try with 100 m units added 3 M people to Germany).
 - Gemeinde tables with Einwanderungsgeschichte (migration background) need a Zensusdatenbank account
   (GENESIS API 401 for the guest account), so the second generation and naturalised Germans are invisible.
+- D-061: India, Morocco, Lebanon, Pakistan, Nigeria, Ghana, Ethiopia, Sri Lanka and Cameroon are placeholders (DEU overrides,
+  and their Eurostat share of the DE|Sonstige_Welt|rest row), split by Land in taxonomy/overlays/convert_deu_diaspora.csv.
 
 ## Crosswalk
 
