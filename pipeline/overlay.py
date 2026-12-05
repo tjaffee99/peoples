@@ -1039,6 +1039,63 @@ def convert(iso3: str, c: pd.DataFrame, lab: np.ndarray, cells, info: dict):
     return c, lab
 
 
+def _relocate_balance(c: pd.DataFrame, g: str, place_labs: list, wants: list, caps: list):
+    """relocate with mode=balance: listed places holding more of g than they want also give it up,
+    not only the places outside the list. Each place short of its want takes g (from its donors, up
+    to its cap); the people come out of the unlisted places and the surplus places in proportion to
+    what each can spare, and the displaced donors are swapped back there. Places must not overlap."""
+    cnt0 = c["count"].to_numpy(dtype=float)
+    lab_c = c["label"].to_numpy()
+    is_g = _mask(c, lambda x: x == g)
+    in_p = [np.isin(lab_c, list(labs)) for labs, _ in place_labs]
+    have = [float(cnt0[is_g & m].sum()) for m in in_p]
+    deficit = [min(max(0.0, w - h), cap) for w, h, cap in zip(wants, have, caps)]
+    surplus = [max(0.0, h - w) for w, h in zip(wants, have)]
+    out_m = is_g & ~np.logical_or.reduce(in_p)
+    out_tot = float(cnt0[out_m].sum())
+    supply = out_tot + sum(surplus)
+    move = min(sum(deficit), supply)
+    if move < 100:
+        return c, 0.0
+    amounts = [d * move / sum(deficit) for d in deficit]
+    n_before = len(c)
+    cnt_before = cnt0.copy()
+    placed, short_labels = 0.0, set()
+    for (labs, donors_s), amount in zip(place_labs, amounts):
+        if amount <= 0:
+            continue
+        short_labels |= set(labs)
+        donors = [d.strip() for d in donors_s.split("|") if d.strip() and d.strip() != "*"]
+        in_l = c["label"].isin(labs).to_numpy()
+        dm = in_l & (_mask(c, lambda x: x in donors) if donors else ~_mask(c, lambda x: x == g))
+        dl = pd.Series(np.where(dm, c["count"].to_numpy(dtype=float), 0.0)).groupby(c["label"].to_numpy()).sum()
+        dl = dl[dl > 0]
+        if dl.sum() <= 0:
+            continue
+        take = dl / dl.sum() * amount
+        c, short = _take(c, take, dm)
+        got = take - short
+        placed += float(got.sum())
+        c = _add_rows(c, pd.DataFrame({"label": got.index.to_numpy(), "group_id": g, "count": got.to_numpy()}), "overlay:relocate")
+    if placed < 1:
+        return c, 0.0
+    cnt_now = c["count"].to_numpy(dtype=float)
+    lost = cnt_before - cnt_now[:n_before]
+    lost_by_g = pd.Series(lost).groupby(c["group_id"].to_numpy()[:n_before]).sum()
+    lost_by_g = lost_by_g[lost_by_g > 1e-9]
+    k = np.zeros(len(c))                                   # share of each pre-existing g row given up
+    k[:n_before][out_m] = placed / supply
+    for m, s_, h in zip(in_p, surplus, have):
+        if s_ > 0 and h > 0:
+            k[:n_before][is_g & m] = placed * s_ / supply / h
+    per = pd.Series(cnt_now * k).groupby(c["label"].to_numpy()).sum()
+    per = per[per > 0]
+    c = c.assign(count=cnt_now * (1 - k))
+    if len(per) and lost_by_g.sum() > 0:
+        c = _swap_back(c, per, lost_by_g / lost_by_g.sum() * float(per.sum()), short_labels)
+    return c, placed
+
+
 def relocate(iso3: str, c: pd.DataFrame, lab: np.ndarray, cells, info: dict):
     """Where a group lives (taxonomy/overlays/relocate.csv; D-044): the group's national total is
     kept but redistributed to cited places with their shares (Druze in Suwayda, Alawites on the
@@ -1072,7 +1129,8 @@ def relocate(iso3: str, c: pd.DataFrame, lab: np.ndarray, cells, info: dict):
         lab_c = c["label"].to_numpy()
         have_in = float(c["count"].to_numpy()[is_g & np.isin(lab_c, list(all_in))].sum())
         need = max(0.0, sum(wants) - have_in)
-        if need < 100:
+        balance = any((r.get("mode") or "").strip() == "balance" for r in rs)
+        if need < 100 and not balance:
             continue
         # how much the places can take (swapping with their other groups / donors)
         cnt0 = c["count"].to_numpy(dtype=float)
@@ -1083,6 +1141,11 @@ def relocate(iso3: str, c: pd.DataFrame, lab: np.ndarray, cells, info: dict):
             in_l = c["label"].isin(labs).to_numpy()
             dm = in_l & (_mask(c, lambda x: x in donors) if donors else ~_mask(c, lambda x: x == g))
             caps.append(0.95 * float(cnt0[dm].sum()))
+        if any((r.get("mode") or "").strip() == "balance" for r in rs):
+            c, placed = _relocate_balance(c, g, place_labs, wants, caps)
+            if placed >= 1:
+                moved_all[g] = round(placed)
+            continue
         out_m = is_g & ~np.isin(lab_c, list(all_in))
         out_tot = float(cnt0[out_m].sum())
         amounts = [min(need * w / wsum, cap) for w, cap in zip(wants, caps)]

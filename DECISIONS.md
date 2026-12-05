@@ -604,3 +604,19 @@ same people together in the legend (e.g. all Tamils); more Russians and other ex
   origin mix, spread over provinces by iterative fitting to provincial newcomer totals, and placed
   where the groups already live (70 %) or by urban population (30 %); the same number is taken from
   the other groups of each unit. Generic: any country can get rows.
+
+## D-056 relocate: balance mode, for Chinese Indonesians (Dec 2026)
+
+- `relocate` fills the places a group is short of from the places outside its rows' list. When the
+  model has already put too many of the group inside one listed place, that surplus cannot move,
+  and if the listed places together hold at least the wanted total nothing moves at all. Chinese
+  Indonesians are the case (D-051): the Tier 4 model puts them on GREG's homeland polygons (West
+  Kalimantan, Bangka, Riau), while the 2010 census puts 22 % in Jakarta.
+- New optional column `mode` in relocate tables. With `mode=balance` on a group's rows, places
+  above their share also give the group up: each listed place short of its share takes the group
+  from its donors (up to the usual cap), the people come out of the unlisted places and the
+  surplus places in proportion to what each can spare, and the displaced people are swapped back
+  there. Unit and group totals are unchanged (tests/test_relocate_balance.py). Places must not
+  overlap.
+- Used only for `eas.han.unspecified` in relocate_idn.csv (the six province rows from the 2010
+  census, 65 % of Chinese Indonesians). Every other row behaves as before. Needs an IDN rebuild.
