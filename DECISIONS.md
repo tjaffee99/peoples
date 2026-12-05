@@ -604,3 +604,57 @@ same people together in the legend (e.g. all Tamils); more Russians and other ex
   origin mix, spread over provinces by iterative fitting to provincial newcomer totals, and placed
   where the groups already live (70 %) or by urban population (30 %); the same number is taken from
   the other groups of each unit. Generic: any country can get rows.
+
+## D-054 Nigerian, Ghanaian, Ethiopian and Guatemalan Americans by origin region (Dec 2026)
+
+- Nigerian, Ghanaian and Ethiopian answers in the US took one mix everywhere: a 50/50
+  Yoruba/Igbo judgement for Nigeria, and the home country's own mix for Ghana and Ethiopia (which
+  overweights northern Ghanaians and Ethiopian Somalis). The USA overrides now keep each answer as
+  its unspecified leaf, and convert rows (taxonomy/overlays/convert_us_diaspora_origins.csv,
+  scripts/make_us_diaspora_origins.py) split it per county: the county's Facebook ties to each
+  origin region (Meta Social Connectedness Index, GADM-2) times the region's population, times the
+  region's ethnic mix. Counties with at least 500 born in the country (ACS 2019-2023 B05006) get
+  rows; a born-weighted rest-of-country row covers the others.
+- Regional mixes: Afrobarometer Nigeria Rounds 8 and 9 by state (smoothed toward the zone);
+  Ghana 2021 census by region; Ethiopia 2007 census by region. For Nigeria, the North West and
+  North East are scaled down so Hausa come to 2.5 % of Nigerian Americans, the Chadic share of
+  Nigerian languages in the ACS 2009-2013 (the old override's figure).
+- Guatemala works like Mexico (D-053): a share of each county's Ladino Guatemalans becomes the
+  Maya (by linguistic community), Xinka and Garifuna of the municipios its Guatemalan-born are
+  tied to (INE Censo 2018 by municipio), divided by Guatemalan origin (B03001). Guatemalan-born only,
+  so a lower bound: 498 k, 44 % of the Guatemalan-born, 27.5 % of Guatemalan origin.
+- Lebanese ancestry answers (mena.lebanese.unspecified): in each county the Lebanon-born share
+  (B05006 over B04006 Lebanese ancestry, 52 counties) takes the confessions of the cazas it is tied
+  to, weighted by the 2022 voter roll by caza and confession (voters register by family origin).
+  Wayne County, MI: 48 % Lebanon-born, 60 % of them Shia (Dearborn). The rest, mostly descendants
+  of earlier and largely Christian waves, keeps the Lebanon mix. Lebanon-born counts include
+  Lebanese Armenians who answer "Armenian", so Los Angeles's share (0.76) runs high.
+- Not done: Senegalese and Liberian Americans. Afrobarometer by region with the SCI gave every
+  county nearly the home-country mix (ties run mostly through Dakar and Monrovia), so no rows.
+- Confidence low. Facebook use is lower in northern Nigeria, rural Ethiopia and the Guatemalan
+  highlands; the population weighting cannot correct that. The SCI signal separates counties
+  clearly for Ethiopia (Hennepin: Oromo and Somali) and Guatemala (Alameda: Mam), only weakly for
+  Nigeria and Ghana.
+
+## D-055 Pakistani Americans by origin region and Urdu use (Dec 2026)
+
+- Pakistani answers in the US took Pakistan's own mother-tongue mix everywhere. The USA override now
+  keeps them as sas.pakistani_unspecified and convert rows
+  (taxonomy/overlays/convert_us_pakistani_origins.csv, scripts/make_us_pakistani_origins.py) split
+  them per county, as D-054: Meta SCI ties between the county and Pakistan's divisions, times the
+  division's population and mother tongues (PBS 2023 census Table 11 by district, summed to GADM
+  divisions; Azad Kashmir as Pahari-Pothwari, JUDGEMENT).
+- National calibration from the ACS 2009-2013 county language tables: across 155 counties, Pashto,
+  Sindhi, Panjabi and Urdu speakers are regressed (non-negative least squares) on Afghanistan-,
+  India- and Pakistan-born. Per Pakistan-born there are 0.031 Pashto, 0.009 Sindhi and 0.132 Panjabi
+  speakers. The divisions where Pashtuns or Sindhis are the majority are scaled until each group's
+  share relative to the Punjabi family (Punjabi, Saraiki, Hindko, Pahari-Pothwari) equals its
+  speakers relative to Panjabi speakers (factors 0.86 and 0.26). Ratios rather than shares, because
+  most Pakistani Americans of every origin speak Urdu at home.
+- Local Urdu tilt: a county's Urdu speakers (less 0.002 per India-born, from the same regression)
+  per Pakistan-born, against the national ratio, scale the odds of the Urdu share (clipped 1/3 to 3).
+  The language counts are from 2009-2013 and the births from 2019-2023, so fast-growing counties
+  (Loudoun, Collin) read low.
+- Result: Punjabi 48 %, Pashtun 15 %, Urdu 13 %, Saraiki 10 %, Sindhi 4 %; Houston, Chicago and
+  DuPage lean Urdu (Karachi), Brooklyn Punjabi with Pahari-Pothwari, San Joaquin Pashtun.
+  Confidence low.
