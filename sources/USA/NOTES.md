@@ -94,6 +94,9 @@ Malaysian/Bruneian → aun.malay, Singaporean → eas.han.unspecified, Bhutanese
 refugees), Guyanese/Surinamese → sas.indo_caribbean, Brazilian → mix.pardo_bra, Belizean →
 mix.mestizo_blz, Mauritanian → mena.haratin, Sikh → sas.punjabi (religion answer).
 
+Asian Indian and Filipino stay unspecified through resolve (diaspora_overrides.csv) and are split
+by county language in taxonomy/overlays/convert_us_languages.csv (D-052).
+
 Leaves I would want (not added; existing leaves used meanwhile):
 - `mix.cuban_unspecified` "Cuban, unspecified" — Cuban origin (2.2 M) now uses edn.blanco_cub.
 - Tribes over 2,000 people (alone) that fall into ind.other_north_american: Chumash, Yurok, Karuk,
