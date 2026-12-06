@@ -141,3 +141,10 @@ between its census "alone" and "alone or in any combination" share. The map's fi
 L1 shares: Northern and Western European 41.0%, Mestizo and mixed 17.9%, African diaspora 12.1%,
 European-descended new nations 9.0%, Southern European 5.2%, Eastern European 4.1%, East Asian 2.3%,
 Indo-Aryan South Asian 1.9%, Indigenous American 1.8%, Austronesian 1.5%, unknown 0.9%.
+
+D-054: Nigerian, Ghanaian and Ethiopian answers stay unspecified through resolve and are split by
+county in taxonomy/overlays/convert_us_diaspora_origins.csv; part of mix.ladino_gtm becomes Maya,
+Xinka and Garifuna there too (scripts/make_us_diaspora_origins.py, docs/reports/us_diaspora_origins_2026_12.md).
+
+D-055: Pakistani answers stay sas.pakistani_unspecified through resolve and are split by county in
+taxonomy/overlays/convert_us_pakistani_origins.csv (scripts/make_us_pakistani_origins.py).

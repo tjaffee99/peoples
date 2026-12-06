@@ -53,3 +53,12 @@ origins per person are common. StatCan's "% of population reporting" (Canadian 1
 
 **Build (2026-12-01): 399,132 dots**; shares after rescaling equal the adapter shares above to 0.01 pp;
 still_unlabelled_pop = 13,923 (grid cells more than 5 km from any DA, mostly the far north).
+
+D-057: Indian, Filipino, Pakistani, Nigerian, Ghanaian, Ethiopian and Lebanese answers stay unspecified
+through resolve and are split by census subdivision in taxonomy/overlays/convert_can_diaspora.csv,
+which also turns part of Mestizo Mexicans and Ladino Guatemalans Indigenous
+(scripts/make_can_diaspora_splits.py).
+
+- D-067: post-census newcomers (growth_since_census.csv) are placed by census division
+  (growth_regions.csv, scripts/make_can_growth_regions.py; the adapter's rescale_group is the CDUID) and lean
+  towards each unit's own mix of the origin's groups (alpha 1).

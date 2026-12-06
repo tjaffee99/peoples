@@ -191,3 +191,7 @@ Not fixable in the crosswalk (see `taxonomy/proposed/south_asia_notes.md`): Tulu
 in C-16) and Kutchi (2.03M vs 1.03M) are inflated by per-unit rescaling to the 2025 grid; "Hindi:
 Others" (16.7M) cannot be split by district because the adapter takes one leaf per mother-tongue code;
 Sri Lankan Tamil refugees (about 93k in Tamil Nadu) are inside the Tamil count.
+
+- D-065: post-2011 in-migrants (growth beyond the state's) take district migrant mixes from
+  taxonomy/overlays/internal_migration.csv (pipeline/overlay.py internal_migration), leaning to the sub-districts
+  where each group lived in 2011.

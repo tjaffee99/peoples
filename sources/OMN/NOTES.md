@@ -34,3 +34,7 @@ Not added: Shahri/Jibbali (20,000-30,000, below the 50,000 threshold; inside Oma
 | sas.punjabi | 2.59 | iac.baloch | 6.53 |
 | sas.urdu | 1.22 | sas.pakistani_unspecified | 6.12 |
 | sas.marathi | 1.15 | mena.egyptian.unspecified | 3.30 |
+
+- D-064: Indians and Pakistanis are placeholders (overrides), split by region in
+  taxonomy/overlays/convert_gulf_diaspora.csv; the cited national mixes are in diaspora_ind_national.json and
+  diaspora_pak_national.json.

@@ -1,0 +1,10 @@
+{
+ "source": "Braeunlein et al., NFP 58 final report (Swiss National Science Foundation), 2010: almost 50,000 immigrants from Sri Lanka incl. naturalised, about 90-95% Tamil; Moret, Efionayi & Stants, Die srilankische Diaspora in der Schweiz (BFM 2007): mostly Tamil",
+ "note": "D-063: the CHE <- LKA override before it became a placeholder; the convert rows are raked to this mix",
+ "mix": {
+  "dsa.sri_lankan_tamil": 0.925,
+  "dsa.malaiyaha_tamil": 0.0035,
+  "dsa.sri_lankan_moor": 0.0078,
+  "sas.sinhalese": 0.0637
+ }
+}

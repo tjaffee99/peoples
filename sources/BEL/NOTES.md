@@ -28,6 +28,10 @@ The downloads are in `data/raw/bel/city/` (36 MB). `sources/BEL/fetch_city.py` r
 - Wallonia (Liège, Charleroi) has no origin table below the region that is reachable here. A manual Statbel download (nationality by commune or sector) would allow the same step.
 - The second-generation overlay caps additions at 60 % of a unit's other people. At sector level this binds where a group is a local majority (Dutch border villages), costing -4 k Dutch nationally.
 - Second generation invisible in the counts; no Flemish/Walloon split of the residual (rule 8).
+- D-060: Morocco, Cameroon, Côte d'Ivoire, Ghana, Guinea, Nigeria, Senegal, India, Lebanon and Pakistan are
+  placeholders in the crosswalk (BEL overrides), split by province in taxonomy/overlays/convert_bel_diaspora.csv
+  (SCI-weighted origin-region mixes; Moroccans 39 % Riffian instead of 3 %, with D-061's Dutch
+  calibration of Al Hoceima and Nador).
 
 ## Crosswalk
 
