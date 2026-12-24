@@ -1,0 +1,64 @@
+county,fips,share,moe,speakers,people
+"Los Angeles County, CA",06037,0.411,0.018,370495,11191
+"Queens County, NY",36081,0.397,0.031,213990,3600
+"Santa Clara County, CA",06085,0.281,0.022,184677,4409
+"Kings County, NY",36047,0.732,0.026,165721,3559
+"Alameda County, CA",06001,0.551,0.023,145395,4043
+"San Francisco County, CA",06075,0.812,0.016,139981,3461
+"King County, WA",53033,0.347,0.032,108662,2099
+"Orange County, CA",06059,0.239,0.030,91026,2004
+"New York County, NY",36061,0.459,0.060,79050,984
+"San Mateo County, CA",06081,0.603,0.038,67309,1886
+"Cook County, IL",17031,0.507,0.047,67092,1071
+"Middlesex County, MA",25017,0.310,0.042,60396,1206
+"San Diego County, CA",06073,0.314,0.053,50518,1065
+"Harris County, TX",48201,0.349,0.050,46129,798
+"San Bernardino County, CA",06071,0.251,0.053,44394,1029
+"Philadelphia County, PA",42101,0.459,0.072,38354,376
+"Nassau County, NY",36059,0.431,0.066,38060,779
+"Contra Costa County, CA",06013,0.488,0.057,37685,1030
+"Norfolk County, MA",25021,0.612,0.063,36174,704
+"Montgomery County, MD",24031,0.230,0.042,36060,695
+"Sacramento County, CA",06067,0.676,0.057,34365,901
+"Honolulu County, HI",15003,0.567,0.066,34074,859
+"Clark County, NV",32003,0.422,0.074,32061,572
+"Fort Bend County, TX",48157,0.228,0.095,30649,375
+"Richmond County, NY",36085,0.707,0.074,30469,602
+"Suffolk County, MA",25025,0.555,0.056,28382,635
+"Collin County, TX",48085,0.238,0.072,27892,423
+"Fairfax County, VA",51059,0.261,0.055,27700,422
+"Maricopa County, AZ",04013,0.301,0.077,27284,517
+"Riverside County, CA",06065,0.246,0.066,24039,476
+"Middlesex County, NJ",34023,0.303,0.056,23331,553
+"Hudson County, NJ",34017,0.218,0.063,19863,385
+"Bergen County, NJ",34003,0.368,0.079,18077,347
+"Gwinnett County, GA",13135,0.279,0.082,16607,244
+"Oakland County, MI",26125,0.455,0.120,15567,154
+"Fulton County, GA",13121,0.234,0.099,14969,259
+"Travis County, TX",48453,0.287,0.066,14490,329
+"Dallas County, TX",48113,0.282,0.095,13246,234
+"Suffolk County, NY",36103,0.396,0.083,13160,296
+"Wake County, NC",37183,0.205,0.082,12506,150
+"Somerset County, NJ",34035,0.199,0.081,12027,124
+"Snohomish County, WA",53061,0.358,0.089,11812,258
+"Allegheny County, PA",42003,0.167,0.089,11122,152
+"Franklin County, OH",39049,0.248,0.119,11099,132
+"Howard County, MD",24027,0.456,0.133,10940,120
+"Montgomery County, PA",42091,0.236,0.100,10860,145
+"Westchester County, NY",36119,0.228,0.077,10679,206
+"Fairfield County, CT",09001,0.189,0.085,10318,170
+"DuPage County, IL",17043,0.240,0.079,10083,190
+"St. Louis County, MO",29189,0.238,0.099,10032,152
+"Washtenaw County, MI",26161,0.143,0.077,9989,134
+"Multnomah County, OR",41051,0.703,0.095,9977,179
+"Hennepin County, MN",27053,0.240,0.108,9643,87
+"Broward County, FL",12011,0.376,0.136,9494,160
+"Essex County, NJ",34013,0.197,0.076,9209,157
+"Morris County, NJ",34027,0.412,0.154,9059,185
+"Cuyahoga County, OH",39035,0.438,0.113,8688,161
+"Miami-Dade County, FL",12086,0.240,0.084,8534,155
+"New Haven County, CT",09009,0.255,0.116,7902,115
+"Monmouth County, NJ",34025,0.356,0.124,7728,128
+"Lake County, IL",17097,0.171,0.096,6965,96
+"Ventura County, CA",06111,0.191,0.092,6474,131
+*,,0.274,0.011,790908,13677

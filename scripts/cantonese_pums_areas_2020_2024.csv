@@ -1,0 +1,54 @@
+fips,area,share,moe,speakers,people,survey
+06001,Oakland to Hayward,0.764,0.027,70324,1940,0.764
+06001,"Fremont, Newark, Union City",0.325,0.032,48924,1397,0.325
+06001,"Pleasanton, Dublin, Livermore",0.404,0.074,16198,429,0.404
+06001,"Berkeley, Albany",0.208,0.066,9949,277,0.208
+06037,"Chinatown, Downtown, Northeast LA",0.646,0.070,20756,573,0.646
+06037,Monterey Park to West Covina,0.559,0.030,123625,4125,0.559
+06037,"Arcadia, San Gabriel, Pasadena",0.379,0.042,68114,2038,0.379
+06037,Rest of Los Angeles County,0.257,0.019,158000,4455,0.257
+06081,Daly City to San Bruno,0.878,0.033,28501,806,0.878
+06081,"Millbrae, Burlingame, north San Mateo",0.514,0.075,12549,365,0.514
+06081,Rest of San Mateo County,0.266,0.043,26259,715,0.266
+06085,"Milpitas, East San Jose, Evergreen",0.470,0.050,44192,1237,0.470
+06085,"Sunnyvale, Santa Clara, central San Jose",0.272,0.035,54431,1068,0.272
+06085,Rest of Santa Clara County,0.180,0.026,86054,2104,0.180
+06059,Little Saigon,0.585,0.115,5183,129,0.585
+06059,Rest of Orange County,0.219,0.029,85843,1875,0.219
+36081,"Flushing, Murray Hill, Whitestone",0.201,0.043,89033,1028,0.301
+36081,"Elmhurst, Corona, Jackson Heights",0.397,0.070,25121,512,0.397
+36081,"Bayside, Fresh Meadows",0.363,0.055,45588,940,0.413
+36081,"Forest Hills, Woodside, Astoria",0.351,0.058,29869,573,0.410
+36081,"Ridgewood, Maspeth, Middle Village",0.277,0.099,8707,171,0.414
+36081,"Richmond Hill, Ozone Park, southeast Queens",0.663,0.110,15672,376,0.663
+36047,"Sunset Park, Borough Park",0.252,0.053,39784,486,0.633
+36047,"Bay Ridge, Dyker Heights",0.586,0.077,19568,510,0.586
+36047,"Bensonhurst, Bath Beach",0.872,0.046,53168,1311,0.876
+36047,"Sheepshead Bay, Coney Island, Flatbush, Canarsie",0.761,0.094,31990,789,0.797
+36047,Downtown and north Brooklyn,0.522,0.069,21211,463,0.522
+36061,"Chinatown, Lower East Side",0.415,0.084,30219,337,0.673
+36061,Rest of Manhattan,0.330,0.089,48831,647,0.369
+25021,Quincy,0.691,0.105,15439,265,0.691
+25021,"Braintree, Randolph, Norwood",0.745,0.108,10542,202,0.745
+25021,Rest of Norfolk County,0.298,0.078,10193,237,0.298
+25017,"Malden, Medford",0.597,0.124,11073,181,0.597
+25017,Rest of Middlesex County,0.240,0.036,49323,1025,0.240
+53033,Southeast and West Seattle,0.772,0.090,9939,226,0.772
+53033,"Renton, Tukwila, Burien",0.642,0.114,8712,156,0.642
+53033,"Kent, Auburn, Federal Way",0.483,0.120,6772,145,0.483
+53033,Rest of King County,0.238,0.030,83239,1572,0.238
+15003,"Waikiki, Makiki, Manoa",0.350,0.115,8555,158,0.350
+15003,Rest of Oahu,0.632,0.079,25519,701,0.632
+32003,Spring Valley,0.551,0.125,13557,187,0.551
+32003,Rest of Clark County,0.341,0.077,18504,385,0.341
+06071,"Chino, Chino Hills",0.181,0.059,19531,481,0.181
+06071,Rest of San Bernardino County,0.321,0.075,24863,548,0.321
+48157,"Katy side, Cinco Ranch, Fulshear",0.118,0.102,12840,86,0.118
+48157,Rest of Fort Bend County,0.306,0.118,17809,289,0.306
+06065,"Eastvale, Jurupa Valley",0.115,0.099,8342,108,0.115
+06065,Rest of Riverside County,0.307,0.081,15697,368,0.307
+41051,"Southeast and East Portland, Gresham",0.812,0.084,6180,111,0.812
+41051,Rest of Multnomah County,0.537,0.171,3797,68,0.537
+29189,West and inner central St. Louis County,0.111,0.090,5293,78,0.111
+29189,City of St. Louis,0.212,0.161,2373,31,0.212
+29189,Rest of St. Louis County,0.383,0.152,4739,74,0.383

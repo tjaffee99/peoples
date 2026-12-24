@@ -29,6 +29,15 @@ fill used by the homeland-map model. Shares sum to 1, so groups not listed get n
   Thai, Singapore Chinese); the census counts all residents, and Bangladesh's foreign-born are
   overwhelmingly partition-era India-born Bengalis/Biharis already in the remainder.
 
+## Regional Bengali groups (D-051, Dec 2026)
+
+The targets keep Sylheti and Chittagonian inside `sas.bengali` (the census does not ask), so the
+map showed 700 Sylheti and 200 Chittagonians. `taxonomy/overlays/convert_regional_subgroups.csv`
+now shows 90% of Bengalis in Sylhet division as `sas.sylheti`, and 85% (Chattogram) and 90% (Cox's
+Bazar) as `sas.chittagonian`: about 9.8 M and 10.3 M. Emigrants take the new national mix unless a
+diaspora override applies (UK, Gulf, USA, Canada). Eastern Mymensingh (Kishoreganj, Netrokona haor)
+shares Sylheti features but is left as Bengali.
+
 ## Not done / wanted (taxonomy/proposed/south_asia_notes.md)
 
 - **Placement.** Rohingya have no GREG homeland in Bangladesh, so the model spreads them where their

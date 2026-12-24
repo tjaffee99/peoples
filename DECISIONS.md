@@ -604,3 +604,61 @@ same people together in the legend (e.g. all Tamils); more Russians and other ex
   origin mix, spread over provinces by iterative fitting to provincial newcomer totals, and placed
   where the groups already live (70 %) or by urban population (30 %); the same number is taken from
   the other groups of each unit. Generic: any country can get rows.
+
+## D-051 Regional sub-groups at home and abroad: Sylheti, Chittagonian, Cantonese, Foochow (proposed, Dec 2026)
+
+- Report: Sylheti and Chittagonian people did not appear in their own homelands (Bangladesh showed
+  700 Sylheti and 200 Chittagonians against 171 M Bengali), nor among North American Bangladeshis
+  (USA 448k Bengali, no Sylheti); Chinese Americans were 4.77 M "Han, unspecified" with only
+  237k Cantonese and no Foochow.
+- Cause: BGD's `national_targets.csv` has no regional Bengali groups, and nothing split them by
+  place afterwards; "Bangladeshi" abroad resolves to that national mix; "Chinese" answers in the
+  US, Canada, Australia and New Zealand stay `eas.han.unspecified` (no origin rule).
+- Fix, data only (`taxonomy/overlays/convert_regional_subgroups.csv`, written by
+  `scripts/make_regional_subgroups.py`; report `docs/reports/regional_subgroups_2026_12.md`):
+  - Bangladesh: 90% of Bengalis in Sylhet division shown as Sylheti; 85% in Chattogram and 90% in
+    Cox's Bazar districts as Chittagonian. India: 90% of Bengalis in the Barak Valley (Cachar,
+    Karimganj, Hailakandi) as Sylheti.
+  - Bangladeshi diaspora (USA, Canada): a low national background (`diaspora_overrides.csv`;
+    USA 10% Sylheti, 10% Chittagonian; Canada 20%, 10%) raised in 16 hub counties/cities to shares
+    estimated from Meta's Social Connectedness Index (ties between each county and Bangladesh's
+    districts), calibrated so the UK's Sylheti hubs give the documented 90%. Low confidence; the
+    first use of the SCI in this project.
+  - Chinese Americans: per county (62 counties with 5,000+ Chinese speakers, plus the rest of the
+    country), the Cantonese share of Cantonese and Mandarin speakers in the ACS 2020-2024 PUMS
+    (five California counties split into areas: Alameda 0.21 to 0.76, Los Angeles 0.26 to 0.65, San
+    Mateo 0.27 to 0.88, Santa Clara 0.18 to 0.47, Orange 0.22 and 0.58 in Little Saigon;
+    Queens and Brooklyn split into eleven areas, corrected for Fujianese who answer only "Chinese":
+    Flushing 0.20 Cantonese and 0.55 Foochow, Sunset Park 0.25 and 0.67, Bensonhurst 0.87 and 0.10;
+    Manhattan split into Chinatown/Lower East Side 0.41 and 0.50, the rest 0.33 and 0.02;
+    Norfolk MA split with Quincy at 0.69 and 0.24, Middlesex MA with Malden and Medford at 0.60 and 0.06;
+    King WA split on Cantonese only, Southeast and West Seattle 0.77, Renton 0.64, Kent 0.48, the rest 0.24;
+    Honolulu split into Waikiki to Manoa 0.35 and 0.05, the rest 0.63 and 0.08;
+    Clark NV split on Cantonese only, Spring Valley 0.55, the rest 0.34;
+    San Bernardino split on Cantonese only, Chino 0.18, the rest 0.32;
+    Riverside split on Cantonese only, Eastvale and Jurupa Valley 0.12, the rest 0.31;
+    Multnomah OR split on Cantonese only, Southeast and East Portland 0.81, the rest 0.54;
+    St. Louis County MO split into the west 0.11 and 0.03, the rest 0.38 and 0.15, the city 0.21 and 0.03;
+    Fort Bend TX split into the Katy side 0.12 and the rest 0.31, both 0.05 Foochow);
+    Foochow from surnames of property owners in twenty-four counties and a pooled background, Nassau NY
+    from surnames in professional registers, Manhattan from published estimates (about 489,000
+    nationally, low confidence; the 2020 Census surname file gives about 434,000, range 290,000 to 620,000). The remainder stays Han, unspecified (mostly
+    Mandarin speakers from many
+    provinces, which the ACS cannot place). Canada, Australia, New Zealand: national Cantonese
+    share from each census. Thailand: commonly cited shares, low confidence.
+  - Malaysia: seven dialect groups by state, 2000 (Department of Statistics, unpublished, as
+    tabulated in Voon 2024, Malaysian Journal of Chinese Studies 13(1), Table 2): Sabah 58% Hakka,
+    Sarawak 35% Foochow, Penang 54% Hokkien, Kuala Lumpur 34% Cantonese and so on.
+  - Indonesia: no source gives dialect shares, only which group dominates where. A group called
+    the majority or dominant gets 0.55 (the least a majority claim supports), the rest stays
+    unspecified: Hakka in northern West Kalimantan, Bangka-Belitung and Aceh; Teochew in central
+    and southern West Kalimantan; Hokkien in north-east and west Sumatra and in Central and East
+    Java. Low confidence.
+- Not done: where the Tier 4 model places Chinese Indonesians. It uses GREG's homeland polygon, and
+  the 2010 census puts 22.3% in Jakarta and 51.8% on Java. `relocate` cannot fix this if the
+  surplus sits inside a listed province (it only moves people from outside the listed places), so
+  it needs province-level targets (an IPUMS-I 2010 adapter, as sources/IDN/NOTES.md says) or a
+  relocate mode that drains places above their share. Also not done: Myanmar, the Philippines and
+  South Africa (Han, unspecified); Noakhailla (no leaf; the SCI shows strong Brooklyn-Noakhali
+  ties); Italy's Bangladeshis (mostly not Sylheti). Needs a rebuild of BGD, IND, USA, CAN, AUS, NZL,
+  MYS, IDN, THA and every country whose "Bangladeshi" answers resolve through the BGD mix.
