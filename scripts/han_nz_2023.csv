@@ -1,0 +1,109 @@
+level,name,cantonese,mandarin,chinese_nos
+region,Northland Region,276,405,282
+region,Auckland Region,38136,78231,41721
+region,Waikato Region,2145,4791,2967
+region,Bay of Plenty Region,867,1491,939
+region,Gisborne Region,87,63,60
+region,Hawke's Bay Region,465,519,333
+region,Taranaki Region,252,330,216
+region,Manawatū-Whanganui Region,1188,1410,723
+region,Wellington Region,5163,7347,3330
+region,West Coast Region,27,57,54
+region,Canterbury Region,4227,9903,5811
+region,Otago Region,1116,1968,1056
+region,Southland Region,174,312,231
+region,Tasman Region,78,177,96
+region,Nelson Region,105,180,96
+region,Marlborough Region,123,231,150
+region,Area Outside Region,0,0,0
+region,Total - New Zealand by regional council,54417,107412,58059
+ta,Far North District,72,93,90
+ta,Whangarei District,180,279,168
+ta,Kaipara District,21,30,24
+ta,Thames-Coromandel District,45,51,24
+ta,Hauraki District,27,48,21
+ta,Waikato District,219,504,321
+ta,Matamata-Piako District,48,78,48
+ta,Hamilton City,1548,3747,2352
+ta,Waipa District,102,180,99
+ta,Ōtorohanga District,9,6,9
+ta,South Waikato District,45,39,24
+ta,Waitomo District,24,15,3
+ta,Taupo District,75,123,63
+ta,Western Bay of Plenty District,117,255,174
+ta,Tauranga City,465,732,432
+ta,Rotorua District,219,447,294
+ta,Whakatane District,39,36,30
+ta,Kawerau District,12,9,0
+ta,Ōpōtiki District,15,12,9
+ta,Gisborne District,87,63,60
+ta,Wairoa District,6,6,6
+ta,Hastings District,195,261,159
+ta,Napier City,255,249,156
+ta,Central Hawke's Bay District,9,3,6
+ta,New Plymouth District,216,258,183
+ta,Stratford District,6,21,18
+ta,South Taranaki District,30,48,18
+ta,Ruapehu District,12,27,9
+ta,Whanganui District,132,153,69
+ta,Rangitikei District,21,12,6
+ta,Manawatu District,42,60,18
+ta,Palmerston North City,756,1059,552
+ta,Tararua District,9,12,27
+ta,Horowhenua District,216,87,39
+ta,Kapiti Coast District,234,267,120
+ta,Porirua City,252,486,237
+ta,Upper Hutt City,174,300,165
+ta,Lower Hutt City,1269,1653,786
+ta,Wellington City,3135,4542,1977
+ta,Masterton District,63,60,27
+ta,Carterton District,9,15,3
+ta,South Wairarapa District,21,21,18
+ta,Tasman District,78,177,96
+ta,Nelson City,105,180,96
+ta,Marlborough District,123,231,150
+ta,Kaikoura District,3,12,15
+ta,Buller District,9,12,12
+ta,Grey District,9,18,12
+ta,Westland District,9,24,27
+ta,Hurunui District,6,24,12
+ta,Waimakariri District,75,159,96
+ta,Christchurch City,3642,8304,4974
+ta,Selwyn District,252,1008,537
+ta,Ashburton District,72,141,51
+ta,Timaru District,120,180,78
+ta,Mackenzie District,51,63,42
+ta,Waimate District,6,9,3
+ta,Chatham Islands Territory,0,0,0
+ta,Waitaki District,72,111,33
+ta,Central Otago District,30,60,18
+ta,Queenstown-Lakes District,210,447,219
+ta,Dunedin City,780,1335,765
+ta,Clutha District,21,18,21
+ta,Southland District,36,69,57
+ta,Gore District,12,15,9
+ta,Invercargill City,126,234,168
+ta,Auckland,38136,78231,41721
+ta,Area Outside Territorial Authority,0,0,0
+ta,Total - New Zealand by territorial authority and Auckland local board,54417,107412,58059
+local_board,Rodney Local Board Area,429,1185,636
+local_board,Hibiscus and Bays Local Board Area,1587,5826,3756
+local_board,Upper Harbour Local Board Area,2478,8730,5187
+local_board,Kaipātiki Local Board Area,2157,4854,2799
+local_board,Devonport-Takapuna Local Board Area,1314,3807,2196
+local_board,Henderson-Massey Local Board Area,2301,4848,2748
+local_board,Waitākere Ranges Local Board Area,303,747,411
+local_board,Aotea/Great Barrier Local Board Area,0,0,3
+local_board,Waiheke Local Board Area,21,30,6
+local_board,Waitematā Local Board Area,1683,4035,2442
+local_board,Whau Local Board Area,2061,4038,2223
+local_board,Albert-Eden Local Board Area,3039,6231,3336
+local_board,Puketāpapa Local Board Area,2421,3957,1902
+local_board,Ōrākei Local Board Area,2634,4986,2274
+local_board,Maungakiekie-Tāmaki Local Board Area,1719,2991,1512
+local_board,Howick Local Board Area,10824,17490,8085
+local_board,Māngere-Ōtāhuhu Local Board Area,513,432,204
+local_board,Ōtara-Papatoetoe Local Board Area,837,759,417
+local_board,Manurewa Local Board Area,717,1248,648
+local_board,Papakura Local Board Area,564,1122,456
+local_board,Franklin Local Board Area,540,909,483

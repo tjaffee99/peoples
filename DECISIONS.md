@@ -604,3 +604,23 @@ same people together in the legend (e.g. all Tamils); more Russians and other ex
   origin mix, spread over provinces by iterative fitting to provincial newcomer totals, and placed
   where the groups already live (70 %) or by urban population (30 %); the same number is taken from
   the other groups of each unit. Generic: any country can get rows.
+
+## D-068 Han sub-groups in Canada, Japan and New Zealand by region (proposed, Dec 2026)
+
+- `taxonomy/overlays/convert_han_abroad.csv` (217 rows, written by `scripts/make_han_abroad.py`)
+  splits `eas.han.unspecified` in every region of the three countries.
+- Canada: 2021 Census mother tongue by economic region. Cantonese, Wu (drawn as Shanghainese) and
+  Hakka get their census shares. Mandarin, Min Nan and Min Dong speakers remain unspecified, since
+  Mandarin covers many home regions and the two Min groups are too small to map. Toronto and
+  Vancouver get three circles each, because one figure misses the neighbourhoods by 11 and 15
+  points on average. With the circles the miss is 6 and 7 points.
+- Japan: registered Chinese residents by home province and prefecture, 2011. The table stopped after
+  that year, so the mix is old. Each province takes the average mix of its counties in
+  `convert_asia_han.csv`. Fujian is 55% Hokchia because Liu-Farrer reports that most Fujianese in
+  Japan come from Fuqing, and no source gives a figure. Korean-Chinese (8%, already separate) come
+  off Jilin, Heilongjiang and Liaoning in proportion to their Koreans in the 2020 census of China.
+- New Zealand: Yue / (Yue + Northern Chinese), 2023 Census languages, by district and local board.
+- Speakers stand in for people of Chinese origin. Families who no longer speak a Chinese language
+  are often of older Cantonese or Taishanese origin, so the Cantonese shares may be low.
+- D-051 proposes country-wide Cantonese rows for Canada (0.46) and New Zealand (0.36). The regional
+  rows here cover each country in full and those rows then convert nobody.
